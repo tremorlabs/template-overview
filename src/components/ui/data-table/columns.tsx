@@ -5,13 +5,14 @@ import { ProgressCircle } from "@/components/ProgressCircle"
 import { Agent } from "@/data/agents/schema"
 import { cx } from "@/lib/utils"
 import { RiShieldCheckFill } from "@remixicon/react"
-import { ColumnDef, createColumnHelper } from "@tanstack/react-table"
+import { createColumnHelper } from "@tanstack/react-table"
 import { ButtonTicketGeneration } from "./ButtonTicketGeneration"
 import { DataTableColumnHeader } from "./DataTableColumnHeader"
+import { Features } from "./features"
 
-const columnHelper = createColumnHelper<Agent>()
+const columnHelper = createColumnHelper<Features, Agent>()
 
-export const columns = [
+export const columns = columnHelper.columns([
   columnHelper.accessor("registered", {
     enableColumnFilter: true,
     enableSorting: true,
@@ -38,7 +39,7 @@ export const columns = [
           </span>
           <div className="flex items-center gap-1 text-xs">
             <span className="text-gray-500 dark:text-gray-500">AgID </span>
-            <span className="font-mono font-medium uppercase tabular-nums text-gray-900 dark:text-gray-50">
+            <span className="font-mono font-medium text-gray-900 uppercase tabular-nums dark:text-gray-50">
               {row.original.agent_id}
             </span>
             <RiShieldCheckFill
@@ -84,6 +85,9 @@ export const columns = [
       <DataTableColumnHeader column={column} title="Contract Dates" />
     ),
     enableSorting: true,
+    // The first rows have no end date. TanStack Table v8 then started with
+    // descending order; v9 would skip the empty values and start ascending.
+    sortDescFirst: true,
     meta: {
       className: "text-left",
       displayName: "Contract Dates",
@@ -91,7 +95,7 @@ export const columns = [
     cell: ({ row }) => {
       return (
         <div className="flex flex-col gap-1">
-          <span className="tabular-nums text-gray-900 dark:text-gray-50">
+          <span className="text-gray-900 tabular-nums dark:text-gray-50">
             {row.original.end_date ? (
               <>
                 End:{" "}
@@ -107,7 +111,7 @@ export const columns = [
               </Badge>
             )}
           </span>
-          <span className="text-xs tabular-nums text-gray-500 dark:text-gray-500">
+          <span className="text-xs text-gray-500 tabular-nums dark:text-gray-500">
             Start:{" "}
             {new Date(row.original.start_date).toLocaleDateString("en-GB", {
               day: "2-digit",
@@ -179,7 +183,7 @@ export const columns = [
               variant={getColorByCapacity(capacity)}
               aria-hidden={true}
             >
-              <span className="text-[11px] font-semibold">
+              <span className="text-[11px] leading-5 font-semibold">
                 {capacity.toFixed(0)}
               </span>
             </ProgressCircle>
@@ -214,4 +218,4 @@ export const columns = [
       )
     },
   }),
-] as ColumnDef<Agent>[]
+])

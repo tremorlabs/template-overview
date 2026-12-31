@@ -107,7 +107,7 @@ const NotificationItem = ({ notification }: { notification: Notification }) => {
     <li className="py-2.5">
       <a
         href="#"
-        className="relative block rounded-md px-1 py-1.5 hover:bg-gray-100/90 focus:outline-none hover:dark:bg-gray-900"
+        className="relative block rounded-md px-1 py-1.5 hover:bg-gray-100/90 focus:outline-hidden dark:hover:bg-gray-900"
       >
         {/* Extend touch target to entire field */}
         <span aria-hidden="true" className="absolute inset-0" />
@@ -115,7 +115,7 @@ const NotificationItem = ({ notification }: { notification: Notification }) => {
           {!read && (
             <span
               aria-hidden="true"
-              className="mb-px mr-1.5 inline-flex size-2 shrink-0 rounded-full bg-blue-500 sm:text-sm dark:bg-blue-500"
+              className="mr-1.5 mb-px inline-flex size-2 shrink-0 rounded-full bg-blue-500 sm:text-sm dark:bg-blue-500"
             />
           )}
           {message}
@@ -156,18 +156,18 @@ export function Notifications() {
           aria-label="open notifications"
           className={cx(
             focusRing,
-            "group rounded-full p-1 hover:bg-gray-100 data-[state=open]:bg-gray-100 hover:dark:bg-gray-400/10 data-[state=open]:dark:bg-gray-400/10",
+            "group rounded-full p-1 hover:bg-gray-100 data-[state=open]:bg-gray-100 dark:hover:bg-gray-400/10 dark:data-[state=open]:bg-gray-400/10",
           )}
         >
-          <span className="flex size-8 items-center justify-center rounded-full border border-gray-300 bg-white p-1 dark:border-gray-700 dark:bg-gray-900 hover:dark:bg-gray-400/10">
+          <span className="flex size-8 items-center justify-center rounded-full border border-gray-300 bg-white p-1 dark:border-gray-700 dark:bg-gray-900 dark:hover:bg-gray-400/10">
             {unreadCount > 0 && (
               <span
-                className="absolute right-2.5 top-2.5 size-2 shrink-0 rounded-full bg-blue-500"
+                className="absolute top-2.5 right-2.5 size-2 shrink-0 rounded-full bg-blue-500"
                 aria-hidden="true"
               />
             )}
             <RiNotification2Line
-              className="-ml-px size-4 shrink-0 text-gray-700 group-hover:text-gray-900 dark:text-gray-300 group-hover:dark:text-gray-50"
+              className="-ml-px size-4 shrink-0 text-gray-700 group-hover:text-gray-900 dark:text-gray-300 dark:group-hover:text-gray-50"
               aria-hidden="true"
             />
           </span>
@@ -196,7 +196,7 @@ export function Notifications() {
               <div className="relative">
                 <NotificationList showAll />
                 <div
-                  className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-white dark:to-gray-950"
+                  className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-b from-transparent to-white dark:to-gray-950"
                   aria-hidden="true"
                 />
               </div>

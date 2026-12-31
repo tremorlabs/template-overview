@@ -61,7 +61,7 @@ export default function SupportDashboard() {
               </span>
               <div className="flex items-center gap-2">
                 <span
-                  className="size-2.5 shrink-0 rounded-sm bg-blue-500 dark:bg-blue-500"
+                  className="size-2.5 shrink-0 rounded-xs bg-blue-500 dark:bg-blue-500"
                   aria-hidden="true"
                 />
                 <span className="text-sm">Resolved</span>
@@ -73,7 +73,7 @@ export default function SupportDashboard() {
               </span>
               <div className="flex items-center gap-2">
                 <span
-                  className="size-2.5 shrink-0 rounded-sm bg-gray-400 dark:bg-gray-600"
+                  className="size-2.5 shrink-0 rounded-xs bg-gray-400 dark:bg-gray-600"
                   aria-hidden="true"
                 />
                 <span className="text-sm">In Progress</span>
@@ -85,7 +85,7 @@ export default function SupportDashboard() {
               </span>
               <div className="flex items-center gap-2">
                 <span
-                  className="size-2.5 shrink-0 rounded-sm bg-red-500 dark:bg-red-500"
+                  className="size-2.5 shrink-0 rounded-xs bg-red-500 dark:bg-red-500"
                   aria-hidden="true"
                 />
                 <span className="text-sm">Escalated</span>
@@ -102,7 +102,7 @@ export default function SupportDashboard() {
               <div>
                 <div className="flex items-center gap-2">
                   <span
-                    className="size-2.5 shrink-0 rounded-sm bg-blue-500 dark:bg-blue-500"
+                    className="size-2.5 shrink-0 rounded-xs bg-blue-500 dark:bg-blue-500"
                     aria-hidden="true"
                   />
                   <span className="text-sm">Within SLA</span>
@@ -114,7 +114,7 @@ export default function SupportDashboard() {
               <div>
                 <div className="flex items-center gap-2">
                   <span
-                    className="size-2.5 shrink-0 rounded-sm bg-red-500 dark:bg-red-500"
+                    className="size-2.5 shrink-0 rounded-xs bg-red-500 dark:bg-red-500"
                     aria-hidden="true"
                   />
                   <span className="text-sm text-gray-900 dark:text-gray-50">
@@ -138,7 +138,7 @@ export default function SupportDashboard() {
               <div>
                 <div className="flex items-center gap-2">
                   <span
-                    className="size-2.5 shrink-0 rounded-sm bg-blue-500 dark:bg-blue-500"
+                    className="size-2.5 shrink-0 rounded-xs bg-blue-500 dark:bg-blue-500"
                     aria-hidden="true"
                   />
                   <span className="text-sm">Today</span>
@@ -150,7 +150,7 @@ export default function SupportDashboard() {
               <div>
                 <div className="flex items-center gap-2">
                   <span
-                    className="size-2.5 shrink-0 rounded-sm bg-gray-400 dark:bg-gray-600"
+                    className="size-2.5 shrink-0 rounded-xs bg-gray-400 dark:bg-gray-600"
                     aria-hidden="true"
                   />
                   <span className="text-sm">Yesterday</span>

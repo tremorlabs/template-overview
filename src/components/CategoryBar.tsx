@@ -102,7 +102,7 @@ const BarLabels = ({ values }: { values: number[] }) => {
         )
       })}
       <div className="absolute bottom-0 left-0 flex items-center">0</div>
-      <div className="absolute bottom-0 right-0 flex items-center">
+      <div className="absolute right-0 bottom-0 flex items-center">
         {formatNumber(sumValues)}
       </div>
     </div>
@@ -202,7 +202,7 @@ const CategoryBar = React.forwardRef<HTMLDivElement, CategoryBarProps>(
                   >
                     <div
                       aria-hidden
-                      className="absolute size-7 -translate-x-[45%] -translate-y-[15%]"
+                      className="absolute size-7 translate-x-[-45%] translate-y-[-15%]"
                     ></div>
                   </div>
                 </Tooltip>

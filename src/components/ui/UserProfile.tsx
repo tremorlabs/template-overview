@@ -25,12 +25,16 @@ import {
 import { useTheme } from "next-themes"
 import React from "react"
 
+const subscribeNoop = () => () => {}
+
 function DropdownUserProfile() {
-  const [mounted, setMounted] = React.useState(false)
+  // false on the server and during hydration, true once mounted on the client
+  const mounted = React.useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  )
   const { theme, setTheme } = useTheme()
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
 
   if (!mounted) {
     return null
@@ -43,7 +47,7 @@ function DropdownUserProfile() {
             aria-label="open settings"
             className={cx(
               focusRing,
-              "group rounded-full p-1 hover:bg-gray-100 data-[state=open]:bg-gray-100 hover:dark:bg-gray-400/10 data-[state=open]:dark:bg-gray-400/10",
+              "group rounded-full p-1 hover:bg-gray-100 data-[state=open]:bg-gray-100 dark:hover:bg-gray-400/10 dark:data-[state=open]:bg-gray-400/10",
             )}
           >
             <span
@@ -56,7 +60,7 @@ function DropdownUserProfile() {
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
-          className="!min-w-[calc(var(--radix-dropdown-menu-trigger-width))]"
+          className="min-w-[calc(var(--radix-dropdown-menu-trigger-width))]!"
         >
           <DropdownMenuLabel>emma.stone@acme.com</DropdownMenuLabel>
           <DropdownMenuGroup>

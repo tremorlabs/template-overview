@@ -221,7 +221,7 @@ export default function Workflow() {
                 variant="ghost"
                 className="group -ml-2.5 py-2.5 sm:py-2"
               >
-                <RiResetLeftLine className="size-5 text-gray-500 transition group-hover:-rotate-45 group-hover:text-gray-700 dark:text-gray-500 group-hover:dark:text-gray-300" />
+                <RiResetLeftLine className="size-5 text-gray-500 transition group-hover:-rotate-45 group-hover:text-gray-700 dark:text-gray-500 dark:group-hover:text-gray-300" />
                 <span className="sr-only">Reset</span>
               </Button>
             ) : null}
@@ -252,7 +252,7 @@ export default function Workflow() {
                 />
                 <Label
                   htmlFor={dept.department}
-                  className="whitespace-nowrap text-base sm:text-sm"
+                  className="text-base whitespace-nowrap sm:text-sm"
                 >
                   {dept.department_label}
                 </Label>
@@ -264,9 +264,9 @@ export default function Workflow() {
 
       <section className="relative mt-12 overflow-x-scroll p-4">
         {excludedDepartments.size === departments.length ? (
-          <div className="absolute inset-0 z-10 bg-white/10 backdrop-blur-sm dark:bg-gray-950/30">
+          <div className="absolute inset-0 z-10 bg-white/10 backdrop-blur-xs dark:bg-gray-950/30">
             <div className="flex h-full items-center justify-center">
-              <div className="flex flex-col items-center justify-center gap-4 rounded-lg bg-white p-6 shadow-xl shadow-black/5 ring-1 ring-black/5 dark:bg-gray-900">
+              <div className="flex flex-col items-center justify-center gap-4 rounded-lg bg-white p-6 shadow-xl ring-1 shadow-black/5 ring-black/5 dark:bg-gray-900">
                 You must include at least one department
                 <Button
                   className="w-full"
@@ -279,9 +279,9 @@ export default function Workflow() {
             </div>
           </div>
         ) : null}
-        <div className="relative grid min-w-[40rem] grid-cols-5">
+        <div className="relative grid min-w-160 grid-cols-5">
           <div className="flex flex-col items-center gap-6">
-            <h2 className="text-nowrap text-sm font-medium text-gray-900 dark:text-gray-50">
+            <h2 className="text-sm font-medium text-nowrap text-gray-900 dark:text-gray-50">
               1. Completed Cases
             </h2>
             <div className="flex justify-center">
@@ -291,10 +291,10 @@ export default function Workflow() {
                 value={displayStats.total_cases}
               >
                 <div className="flex flex-col items-center">
-                  <span className="mt-1 font-medium tabular-nums text-gray-900 dark:text-gray-50">
+                  <span className="mt-1 font-medium text-gray-900 tabular-nums dark:text-gray-50">
                     {valueFormatter(displayStats.total_cases)}
                   </span>
-                  <span className="text-xs font-medium tabular-nums text-gray-500 dark:text-gray-500">
+                  <span className="text-xs font-medium text-gray-500 tabular-nums dark:text-gray-500">
                     100%
                   </span>
                 </div>
@@ -307,7 +307,7 @@ export default function Workflow() {
             <div className="ml-auto w-1/2 border-t border-dashed border-gray-300 dark:border-gray-700" />
           </div>
           <div className="flex flex-col items-center gap-6">
-            <h2 className="text-nowrap text-sm font-medium text-gray-900 dark:text-gray-50">
+            <h2 className="text-sm font-medium text-nowrap text-gray-900 dark:text-gray-50">
               2. Test Results
             </h2>
             <div>
@@ -321,10 +321,10 @@ export default function Workflow() {
                   )}
                 >
                   <div className="flex flex-col items-center">
-                    <span className="mt-1 font-medium tabular-nums text-gray-900 dark:text-gray-50">
+                    <span className="mt-1 font-medium text-gray-900 tabular-nums dark:text-gray-50">
                       {valueFormatter(displayStats.tested_cases)}
                     </span>
-                    <span className="text-xs font-medium tabular-nums text-gray-500">
+                    <span className="text-xs font-medium text-gray-500 tabular-nums">
                       {calculatePercentage(
                         displayStats.tested_cases,
                         displayStats.total_cases,
@@ -349,10 +349,10 @@ export default function Workflow() {
                   )}
                 >
                   <div className="flex flex-col items-center">
-                    <span className="mt-1 font-medium tabular-nums text-gray-900 dark:text-gray-50">
+                    <span className="mt-1 font-medium text-gray-900 tabular-nums dark:text-gray-50">
                       {valueFormatter(displayStats.untested_cases)}
                     </span>
-                    <span className="text-xs font-medium tabular-nums text-gray-500 dark:text-gray-500">
+                    <span className="text-xs font-medium text-gray-500 tabular-nums dark:text-gray-500">
                       {(
                         (displayStats.untested_cases /
                           displayStats.total_cases) *
@@ -375,7 +375,7 @@ export default function Workflow() {
           </div>
           <div className="flex flex-col items-center gap-6">
             <div>
-              <h2 className="text-nowrap text-sm font-medium text-gray-900 dark:text-gray-50">
+              <h2 className="text-sm font-medium text-nowrap text-gray-900 dark:text-gray-50">
                 3. Impact
               </h2>
             </div>
@@ -391,10 +391,10 @@ export default function Workflow() {
                   )}
                 >
                   <div className="flex flex-col items-center">
-                    <span className="mt-1 font-medium tabular-nums text-gray-900 dark:text-gray-50">
+                    <span className="mt-1 font-medium text-gray-900 tabular-nums dark:text-gray-50">
                       {valueFormatter(displayStats.error_free_cases)}
                     </span>
-                    <span className="text-xs font-medium tabular-nums text-gray-500 dark:text-gray-500">
+                    <span className="text-xs font-medium text-gray-500 tabular-nums dark:text-gray-500">
                       {calculatePercentage(
                         displayStats.error_free_cases,
                         displayStats.total_cases,
@@ -420,10 +420,10 @@ export default function Workflow() {
                   )}
                 >
                   <div className="flex flex-col items-center">
-                    <span className="mt-1 font-medium tabular-nums text-gray-900 dark:text-gray-50">
+                    <span className="mt-1 font-medium text-gray-900 tabular-nums dark:text-gray-50">
                       {valueFormatter(displayStats.corrected_cases)}
                     </span>
-                    <span className="text-xs font-medium tabular-nums text-gray-500 dark:text-gray-500">
+                    <span className="text-xs font-medium text-gray-500 tabular-nums dark:text-gray-500">
                       {calculatePercentage(
                         displayStats.corrected_cases,
                         displayStats.total_cases,
@@ -447,7 +447,7 @@ export default function Workflow() {
           Impact overview
         </h2>
         <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="relative rounded-md border border-gray-200 bg-white px-4 py-3 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <div className="relative rounded-md border border-gray-200 bg-white px-4 py-3 shadow-xs dark:border-gray-800 dark:bg-gray-900">
             <span
               className="absolute inset-x-0 top-1/2 h-10 w-1 -translate-y-1/2 rounded-r-md bg-blue-500 dark:bg-blue-500"
               aria-hidden="true"
@@ -472,7 +472,7 @@ export default function Workflow() {
             </div>
           </div>
 
-          <div className="relative rounded-md border border-gray-200 bg-white px-4 py-3 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <div className="relative rounded-md border border-gray-200 bg-white px-4 py-3 shadow-xs dark:border-gray-800 dark:bg-gray-900">
             <span
               className="absolute inset-x-0 top-1/2 h-10 w-1 -translate-y-1/2 rounded-r-md bg-blue-500 dark:bg-blue-500"
               aria-hidden="true"
@@ -499,7 +499,7 @@ export default function Workflow() {
             </div>
           </div>
 
-          <div className="relative rounded-md border border-gray-200 bg-white px-4 py-3 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <div className="relative rounded-md border border-gray-200 bg-white px-4 py-3 shadow-xs dark:border-gray-800 dark:bg-gray-900">
             <span
               className="absolute inset-x-0 top-1/2 h-10 w-1 -translate-y-1/2 rounded-r-md bg-blue-500 dark:bg-blue-500"
               aria-hidden="true"

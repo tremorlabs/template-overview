@@ -18,7 +18,7 @@ const ButtonTicketGeneration = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={forwardedRef}
         className={cx(
           // base
-          "relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md border px-2 py-1 text-center text-sm font-medium shadow-sm transition-all duration-100 ease-in-out",
+          "relative inline-flex items-center justify-center gap-1.5 rounded-md border px-2 py-1 text-center text-sm font-medium whitespace-nowrap shadow-xs transition-all duration-100 ease-in-out",
           // disabled
           "disabled:pointer-events-none disabled:shadow-none",
           // focus
@@ -33,7 +33,7 @@ const ButtonTicketGeneration = React.forwardRef<HTMLButtonElement, ButtonProps>(
           "hover:bg-gray-50 dark:hover:bg-gray-900/60",
           // disabled
           "disabled:text-gray-400",
-          "disabled:dark:text-gray-600",
+          "dark:disabled:text-gray-600",
           className,
         )}
         tremor-id="tremor-raw"
