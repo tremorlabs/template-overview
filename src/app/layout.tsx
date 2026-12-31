@@ -16,7 +16,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${GeistSans.className} min-h-full bg-white antialiased dark:bg-gray-950`}
+        // The background is marked important because Next's built-in 404 page
+        // styles `body` outside a cascade layer, which beats Tailwind CSS v4
+        // utilities.
+        className={`${GeistSans.className} min-h-full bg-white! antialiased dark:bg-gray-950!`}
       >
         <ThemeProvider
           defaultTheme="system"
