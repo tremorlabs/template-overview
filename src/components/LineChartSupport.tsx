@@ -51,7 +51,7 @@ const LegendItem = ({
     <li
       className={cx(
         // base
-        "group inline-flex flex-nowrap items-center gap-1.5 whitespace-nowrap rounded px-2 py-1 transition",
+        "group inline-flex flex-nowrap items-center gap-1.5 rounded-sm px-2 py-1 whitespace-nowrap transition",
         hasOnValueChange
           ? "cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800"
           : "cursor-default",
@@ -72,7 +72,7 @@ const LegendItem = ({
       <p
         className={cx(
           // base
-          "truncate whitespace-nowrap text-xs",
+          "truncate text-xs whitespace-nowrap",
           // text color
           "text-gray-700 dark:text-gray-300",
           hasOnValueChange &&
@@ -120,7 +120,7 @@ const ScrollButton = ({ icon, onClick, disabled }: ScrollButtonProps) => {
       type="button"
       className={cx(
         // base
-        "group inline-flex size-5 items-center truncate rounded transition",
+        "group inline-flex size-5 items-center truncate rounded-sm transition",
         disabled
           ? "cursor-not-allowed text-gray-400 dark:text-gray-600"
           : "cursor-pointer text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-50",
@@ -265,7 +265,7 @@ const Legend = React.forwardRef<HTMLOListElement, LegendProps>((props, ref) => {
           "flex h-full",
           enableLegendSlider
             ? hasScroll?.right || hasScroll?.left
-              ? "snap-mandatory items-center overflow-auto pl-4 pr-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              ? "snap-mandatory scrollbar-none items-center overflow-auto pr-12 pl-4 [&::-webkit-scrollbar]:hidden"
               : ""
             : "flex-wrap",
         )}
@@ -285,7 +285,7 @@ const Legend = React.forwardRef<HTMLOListElement, LegendProps>((props, ref) => {
           <div
             className={cx(
               // base
-              "absolute bottom-0 right-0 top-0 flex h-full items-center justify-center pr-1",
+              "absolute top-0 right-0 bottom-0 flex h-full items-center justify-center pr-1",
               // background color
               "bg-white dark:bg-gray-950",
             )}
@@ -432,7 +432,7 @@ const ChartTooltip = ({
                 <p
                   className={cx(
                     // base
-                    "whitespace-nowrap text-right",
+                    "text-right whitespace-nowrap",
                     // text color
                     "text-gray-400 dark:text-gray-400",
                   )}
@@ -443,7 +443,7 @@ const ChartTooltip = ({
               <p
                 className={cx(
                   // base
-                  "whitespace-nowrap text-right tabular-nums",
+                  "text-right whitespace-nowrap tabular-nums",
                   // text color
                   "text-gray-50 dark:text-gray-50",
                 )}
@@ -689,7 +689,12 @@ export const LineChartSupport = React.forwardRef<
             hide={!showXAxis}
             dataKey={index}
             interval={startEndOnly ? "preserveStartEnd" : intervalType}
-            tick={{ transform: "translate(0, 6)" }}
+            // recharts 3 renders tick labels outside the axis group, so the
+            // text classes have to be set on the ticks as well
+            tick={{
+              transform: "translate(0, 6)",
+              className: "text-xs fill-gray-500 dark:fill-gray-500",
+            }}
             ticks={
               startEndOnly
                 ? [data[0][index], data[data.length - 1][index]]
@@ -724,7 +729,10 @@ export const LineChartSupport = React.forwardRef<
             tickLine={false}
             type="number"
             domain={yAxisDomain as AxisDomain}
-            tick={{ transform: "translate(-3, 0)" }}
+            tick={{
+              transform: "translate(-3, 0)",
+              className: "text-xs fill-gray-500 dark:fill-gray-500",
+            }}
             fill=""
             stroke=""
             className={cx(
@@ -755,7 +763,8 @@ export const LineChartSupport = React.forwardRef<
             cursor={<CustomCursor />}
             offset={20}
             position={{ y: 0 }}
-            content={({ active, payload, label }) => {
+            content={({ active, payload, label: tooltipLabel }) => {
+              const label = tooltipLabel as string
               const cleanPayload: TooltipProps["payload"] = payload
                 ? payload.map((item: any) => ({
                     category: item.dataKey,

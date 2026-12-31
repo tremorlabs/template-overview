@@ -8,35 +8,31 @@ import {
   TableRow,
 } from "@/components/Table"
 import { cx } from "@/lib/utils"
-import {
-  ColumnDef,
-  flexRender,
-  getCoreRowModel,
-  getPaginationRowModel,
-  useReactTable,
-} from "@tanstack/react-table"
+import { ColumnDef, flexRender, RowData, useTable } from "@tanstack/react-table"
 import { DataTablePagination } from "../data-table/DataTablePagination"
+import { Features, features } from "../data-table/features"
 
-interface DataTableProps<TData> {
-  columns: ColumnDef<TData>[]
+interface DataTableProps<TData extends RowData> {
+  columns: ColumnDef<Features, TData>[]
   data: TData[]
 }
 
-export function DataTable<TData>({ columns, data }: DataTableProps<TData>) {
+export function DataTable<TData extends RowData>({
+  columns,
+  data,
+}: DataTableProps<TData>) {
   const pageSize = 16
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
     columns,
-    enableColumnResizing: false,
     initialState: {
       pagination: {
         pageIndex: 0,
         pageSize: pageSize,
       },
     },
-    getPaginationRowModel: getPaginationRowModel(),
-    getCoreRowModel: getCoreRowModel(),
   })
 
   return (
@@ -68,7 +64,7 @@ export function DataTable<TData>({ columns, data }: DataTableProps<TData>) {
           </TableHead>
           <TableBody>
             {table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} className="odd:bg-gray-50 odd:dark:bg-[#090E1A]">
+              <TableRow key={row.id} className="odd:bg-gray-50 dark:odd:bg-[#090E1A]">
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}

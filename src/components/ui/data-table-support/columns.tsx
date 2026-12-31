@@ -9,6 +9,8 @@ import {
 } from "@remixicon/react"
 import { ColumnDef } from "@tanstack/react-table"
 
+import { Features } from "../data-table/features"
+
 const typeIconMapping: Record<string, React.ElementType> = {
   "fnol-contact": RiFolderReduceLine,
   "policy-contact": RiFileListLine,
@@ -105,11 +107,11 @@ export const columns = [
     cell: ({ row }) => (
       <Badge
         variant="neutral"
-        className="gap-1.5 font-normal capitalize text-gray-700 dark:text-gray-300"
+        className="gap-1.5 font-normal text-gray-700 capitalize dark:text-gray-300"
       >
         <span
           className={cx(
-            "size-2 shrink-0 rounded-sm",
+            "size-2 shrink-0 rounded-xs",
             "bg-gray-500 dark:bg-gray-500",
             {
               "bg-emerald-600 dark:bg-emerald-400":
@@ -134,4 +136,4 @@ export const columns = [
       </Badge>
     ),
   },
-] as ColumnDef<Ticket>[]
+] as ColumnDef<Features, Ticket>[]

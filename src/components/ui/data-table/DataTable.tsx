@@ -8,44 +8,28 @@ import {
   TableRow,
 } from "@/components/Table"
 import { cx } from "@/lib/utils"
-import { RankingInfo, rankItem } from "@tanstack/match-sorter-utils"
 import {
   ColumnDef,
   ColumnFiltersState,
-  FilterFn,
   flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  Row,
-  useReactTable,
+  RowData,
+  useTable,
 } from "@tanstack/react-table"
 import { useState } from "react"
 import { Filterbar } from "./DataTableFilterbar"
 import { DataTablePagination } from "./DataTablePagination"
+import { Features, features, fuzzyFilter } from "./features"
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const fuzzyFilter: FilterFn<any> = (
+interface DataTableProps<TData extends RowData> {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  row: Row<any>,
-  columnId: string,
-  filterValue: string,
-  addMeta: (meta: { itemRank: RankingInfo }) => void,
-) => {
-  const itemRank = rankItem(row.getValue(columnId), filterValue)
-
-  addMeta({ itemRank })
-
-  return itemRank.passed
-}
-
-interface DataTableProps<TData> {
-  columns: ColumnDef<TData>[]
+  columns: ColumnDef<Features, TData, any>[]
   data: TData[]
 }
 
-export function DataTable<TData>({ columns, data }: DataTableProps<TData>) {
+export function DataTable<TData extends RowData>({
+  columns,
+  data,
+}: DataTableProps<TData>) {
   const pageSize = 16
   const [globalFilter, setGlobalFilter] = useState("")
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
@@ -54,13 +38,10 @@ export function DataTable<TData>({ columns, data }: DataTableProps<TData>) {
     (filter) => filter.id === "registered",
   )?.value as boolean | undefined
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
     columns,
-    enableColumnResizing: false,
-    filterFns: {
-      fuzzy: fuzzyFilter,
-    },
     state: {
       globalFilter,
       columnFilters,
@@ -74,10 +55,6 @@ export function DataTable<TData>({ columns, data }: DataTableProps<TData>) {
         pageSize: pageSize,
       },
     },
-    getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
   })
 
   return (
@@ -102,7 +79,7 @@ export function DataTable<TData>({ columns, data }: DataTableProps<TData>) {
                   <TableHeaderCell
                     key={header.id}
                     className={cx(
-                      "whitespace-nowrap py-1 text-sm sm:text-xs",
+                      "py-1 text-sm whitespace-nowrap sm:text-xs",
                       header.column.columnDef.meta?.className,
                     )}
                   >
@@ -120,13 +97,13 @@ export function DataTable<TData>({ columns, data }: DataTableProps<TData>) {
               table.getRowModel().rows.map((row) => (
                 <TableRow
                   key={row.id}
-                  className="group select-none hover:bg-[#FBFBFC] hover:dark:bg-gray-900"
+                  className="group select-none hover:bg-[#FBFBFC] dark:hover:bg-gray-900"
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell
                       key={cell.id}
                       className={cx(
-                        "relative whitespace-nowrap py-2.5 text-gray-600 dark:text-gray-400",
+                        "relative py-2.5 whitespace-nowrap text-gray-600 dark:text-gray-400",
                         cell.column.columnDef.meta?.className,
                       )}
                     >

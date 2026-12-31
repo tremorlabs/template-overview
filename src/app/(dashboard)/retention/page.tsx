@@ -93,7 +93,7 @@ const CohortDetailsDialog = ({
             initial customers
           </DialogDescription>
           <DialogClose asChild>
-            <Button className="absolute right-4 top-4 p-2" variant="ghost">
+            <Button className="absolute top-4 right-4 p-2" variant="ghost">
               <RiCloseLine className="size-5 shrink-0" />
             </Button>
           </DialogClose>
@@ -117,7 +117,7 @@ const CohortDetailsDialog = ({
                     key={key}
                     className="flex items-center justify-between rounded-lg bg-gray-50 p-3 dark:bg-gray-800/50"
                   >
-                    <span className="text-sm capitalize text-gray-600 dark:text-gray-400">
+                    <span className="text-sm text-gray-600 capitalize dark:text-gray-400">
                       {key.replace(/_/g, " ")}:
                     </span>
                     <span className="font-medium">
@@ -144,7 +144,7 @@ const CohortDetailsDialog = ({
                     key={key}
                     className="flex items-center justify-between rounded-lg bg-gray-50 p-3 dark:bg-gray-800/50"
                   >
-                    <span className="text-sm capitalize text-gray-600 dark:text-gray-400">
+                    <span className="text-sm text-gray-600 capitalize dark:text-gray-400">
                       {key.replace(/_/g, " ")}:
                     </span>
                     <span className="font-medium">
@@ -173,7 +173,7 @@ const CohortDetailsDialog = ({
                     key={key}
                     className="flex items-center justify-between rounded-lg bg-gray-50 p-3 dark:bg-gray-800/50"
                   >
-                    <span className="text-sm capitalize text-gray-600 dark:text-gray-400">
+                    <span className="text-sm text-gray-600 capitalize dark:text-gray-400">
                       {key.replace(/_/g, " ")}:
                     </span>
                     <span className="font-medium">
@@ -204,9 +204,9 @@ const CohortDetailsDialog = ({
                           {issue.count} tickets
                         </span>
                       </div>
-                      <div className="mt-1 h-2 rounded bg-gray-200 dark:bg-gray-700">
+                      <div className="mt-1 h-2 rounded-sm bg-gray-200 dark:bg-gray-700">
                         <div
-                          className="h-full rounded bg-blue-500"
+                          className="h-full rounded-sm bg-blue-500"
                           style={{ width: `${issue.resolution_rate * 100}%` }}
                         />
                       </div>
@@ -235,7 +235,7 @@ const CohortDetailsDialog = ({
                     key={channel}
                     className="rounded-lg bg-gray-50 p-3 text-center dark:bg-gray-800/50"
                   >
-                    <span className="mb-1 block text-sm capitalize text-gray-600 dark:text-gray-400">
+                    <span className="mb-1 block text-sm text-gray-600 capitalize dark:text-gray-400">
                       {channel}
                     </span>
                     <span className="block text-lg font-medium">{value}%</span>
@@ -284,7 +284,7 @@ export default function CohortRetention() {
           <Table className="border-none">
             <TableHead>
               <TableRow>
-                <TableHeaderCell className="sticky left-0 top-0 z-10 min-w-40 border-transparent bg-white p-px dark:border-transparent dark:bg-gray-950">
+                <TableHeaderCell className="sticky top-0 left-0 z-10 min-w-40 border-transparent bg-white p-px dark:border-transparent dark:bg-gray-950">
                   <span className="block">Cohort</span>
                   <span className="block font-normal text-gray-500 dark:text-gray-500">
                     Initial customers
@@ -307,7 +307,7 @@ export default function CohortRetention() {
                     <TableCell className="sticky left-0 z-10 h-full bg-white p-0 sm:min-w-56 dark:bg-gray-950">
                       <button
                         className={cx(
-                          "group relative -ml-2 h-full w-full rounded p-2 text-left transition hover:bg-gray-100 focus-visible:bg-gray-100 hover:dark:bg-gray-900 focus-visible:dark:bg-gray-900",
+                          "group relative -ml-2 h-full w-full rounded-sm p-2 text-left transition hover:bg-gray-100 focus-visible:bg-gray-100 dark:hover:bg-gray-900 dark:focus-visible:bg-gray-900",
                           focusRing,
                         )}
                         onClick={() => {
@@ -315,7 +315,7 @@ export default function CohortRetention() {
                           setSelectedCohortKey(cohortKey)
                         }}
                       >
-                        <RiExpandDiagonalLine className="absolute right-4 top-4 size-5 shrink-0 text-gray-500/0 transition group-hover:text-gray-500 group-focus-visible:text-gray-500" />
+                        <RiExpandDiagonalLine className="absolute top-4 right-4 size-5 shrink-0 text-gray-500/0 transition group-hover:text-gray-500 group-focus-visible:text-gray-500" />
                         <span className="block text-sm font-medium text-gray-900 dark:text-gray-50">
                           {cohortKey}
                         </span>
@@ -332,16 +332,16 @@ export default function CohortRetention() {
                         {weekData === null ? (
                           <div
                             className={cx(
-                              "flex h-[64px] flex-col justify-center rounded border border-dashed border-gray-200 bg-gray-50 px-3.5 py-3 text-gray-200 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-800",
+                              "flex h-[64px] flex-col justify-center rounded-sm border border-dashed border-gray-200 bg-gray-50 px-3.5 py-3 text-gray-200 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-800",
                             )}
                           >
-                            <span className="h-3 w-9 rounded-sm bg-gray-100 dark:bg-gray-800/50" />
-                            <span className="mt-1 h-3 w-6 rounded-sm bg-gray-100 dark:bg-gray-800/50" />
+                            <span className="h-3 w-9 rounded-xs bg-gray-100 dark:bg-gray-800/50" />
+                            <span className="mt-1 h-3 w-6 rounded-xs bg-gray-100 dark:bg-gray-800/50" />
                           </div>
                         ) : (
                           <div
                             className={cx(
-                              "flex h-full flex-col justify-center rounded px-3.5 py-3",
+                              "flex h-full flex-col justify-center rounded-sm px-3.5 py-3",
                               getBackgroundColor(weekData.percentage, 0, 100),
                               getTextColor(weekData.percentage, 0, 100),
                             )}
@@ -563,7 +563,7 @@ export default function CohortRetention() {
                           {issue.category}
                         </span>
                       </div>
-                      <div className="text-sm tabular-nums text-gray-600 dark:text-gray-400">
+                      <div className="text-sm text-gray-600 tabular-nums dark:text-gray-400">
                         {Math.round((issue.totalCount / totalCount) * 100)}% (
                         {issue.totalCount.toLocaleString()})
                       </div>
