@@ -607,6 +607,10 @@ const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
         <ResponsiveContainer>
           <RechartsLineChart
             data={data}
+            // recharts 3 enables its keyboard layer by default: focusing the
+            // chart, for example by clicking a legend item, opens the tooltip on
+            // the first data point. Keep the recharts 2 behaviour.
+            accessibilityLayer={false}
             onClick={
               hasOnValueChange && (activeLegend || activeDot)
                 ? () => {
@@ -662,6 +666,9 @@ const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
                 <Label
                   position="insideBottom"
                   offset={-20}
+                  // recharts 3 applies its default fill as an inline style, which
+                  // overrides the fill classes unless the prop is emptied
+                  fill=""
                   className="fill-gray-800 text-sm font-medium dark:fill-gray-200"
                 >
                   {xAxisLabel}
@@ -696,6 +703,7 @@ const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
                   style={{ textAnchor: "middle" }}
                   angle={-90}
                   offset={-15}
+                  fill=""
                   className="fill-gray-800 text-sm font-medium dark:fill-gray-200"
                 >
                   {yAxisLabel}
@@ -710,7 +718,10 @@ const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
               offset={20}
               position={{ y: 0 }}
               content={({ active, payload, label: tooltipLabel }) => {
-                const label = tooltipLabel as string
+                // recharts 3 types the label as string | number | undefined and
+                // passes none while the tooltip is inactive (recharts 2 kept the
+                // last one), so fall back to the previous label
+                const label = (tooltipLabel ?? prevLabelRef.current) as string
                 const cleanPayload: TooltipProps["payload"] = payload
                   ? payload.map((item: any) => ({
                       category: item.dataKey,
@@ -755,6 +766,9 @@ const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
 
             {showLegend ? (
               <RechartsLegend
+                // recharts 3 sorts legend items by name by default; keep the order
+                // of `categories`
+                itemSorter={null}
                 verticalAlign="top"
                 height={legendHeight}
                 content={({ payload }) =>
@@ -894,6 +908,9 @@ const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
                     fill="transparent"
                     legendType="none"
                     tooltipType="none"
+                    // recharts 3 draws the default active dot of this line on top of
+                    // the visible one, where it swallows the click
+                    activeDot={false}
                     strokeWidth={12}
                     connectNulls={connectNulls}
                     onClick={(props: any, event) => {
